@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc hiểu và Luyện từ câu - Lớp 3 - Tuần 12</title>
+<style>
+:root{
+  --dark:#b03060;
+  --main:#e0576f;
+  --soft:#fff0f3;
+  --green:#2e9e5b;
+  --greenbg:#e6f7ec;
+  --red:#d64545;
+  --redbg:#fdecec;
+  --ink:#2b2b3a;
+  --line:#f1c9d3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff8f4;color:var(--ink);
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
+
+/* ===== Hero ===== */
+.hero{position:relative;margin:0 -14px;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.hero-title{position:absolute;left:0;right:0;top:4%;text-align:center;padding:0 12px}
+.hero-title .wk{display:inline-block;background:rgba(255,255,255,.88);color:var(--dark);
+  font-weight:700;font-size:14px;padding:2px 12px;border-radius:99px}
+.hero-title h1{margin:4px 0 0;font-size:clamp(34px,9vw,60px);line-height:1.1;color:#fff;
+  text-shadow:0 3px 0 var(--dark),0 6px 14px rgba(0,0,0,.25)}
+
+/* hero animation */
+.cloud{animation:drift 30s linear infinite alternate}
+.cloud.c2{animation-duration:38s;animation-delay:-8s}
+.twinkle{animation:tw 2.6s ease-in-out infinite}
+.sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.sway.s2{animation-delay:-1.6s}
+.sway.s3{animation-delay:-3.1s}
+.fly{animation:bob 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.petal{animation:fall 7s ease-in infinite;opacity:0;transform-box:fill-box;transform-origin:center}
+.petal.p2{animation-delay:2.3s}
+.petal.p3{animation-delay:4.6s}
+@keyframes drift{to{transform:translateX(40px)}}
+@keyframes tw{50%{opacity:.35}}
+@keyframes sway{50%{transform:rotate(3deg)}}
+@keyframes bob{50%{transform:translate(10px,-12px) rotate(5deg)}}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}
+  15%{opacity:.95}
+  100%{opacity:0;transform:translate(-40px,120px) rotate(140deg)}}
+@media (prefers-reduced-motion:reduce){
+  .cloud,.twinkle,.sway,.fly,.petal{animation:none}
+  .petal{opacity:.9}
+  .burst span{animation:none !important}
+}
+
+/* ===== Thanh trên ===== */
+.topbar{position:sticky;top:0;z-index:20;background:#fff8f4ee;backdrop-filter:blur(4px);
+  padding:8px 0 6px;margin:0 -14px;padding-left:14px;padding-right:14px;border-bottom:1px solid var(--line)}
+.topbar .row{display:flex;align-items:center;gap:10px}
+.progress{flex:1;height:14px;background:#f6dde4;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fab,var(--main));
+  border-radius:99px;transition:width .4s}
+.ptext{font-weight:700;font-size:15px;color:var(--dark);min-width:56px;text-align:right}
+.snd{border:2px solid var(--line);background:#fff;border-radius:99px;width:44px;height:44px;
+  font-size:20px;cursor:pointer}
+
+/* ===== Thông tin HS ===== */
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}
+.info label{display:block;font-weight:700;color:var(--dark);margin:6px 0 4px;font-size:16px}
+.info input,.info select{width:100%;font:inherit;padding:12px 12px;border:2px solid var(--line);
+  border-radius:12px;background:#fff;color:var(--ink);min-height:50px}
+.info input[readonly]{background:#f4f0f1;color:#555}
+.info input:focus,.info select:focus{outline:3px solid #ffc2d1;border-color:var(--main)}
+.err{color:var(--red);font-weight:700;font-size:15px;margin-top:6px;display:none}
+
+/* ===== Bài đọc ===== */
+.sec{display:flex;align-items:center;gap:12px;margin:26px 0 8px}
+.sec svg{flex:none}
+.sec h2{margin:0;font-size:clamp(20px,5.4vw,26px);color:var(--dark);line-height:1.25}
+.passage{background:#fffdf5;border:2px solid #f3dfb0;border-radius:18px;padding:16px 16px 12px;
+  font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.65}
+.passage p{margin:0 0 8px;text-indent:1.4em}
+.passage p.dlg{text-indent:0;padding-left:1.4em}
+.passage .src{text-align:right;text-indent:0;font-style:italic;font-size:15px;color:#6a5a3a;margin:6px 0 0}
+.passage h3{margin:0 0 10px;text-align:center;font-size:26px;color:var(--dark);font-family:inherit;letter-spacing:.5px}
+
+/* ===== Câu hỏi ===== */
+.q{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;margin:14px 0;
+  position:relative;transition:background .25s,border-color .25s}
+.q .lab{display:inline-block;background:var(--main);color:#fff;font-weight:800;font-size:15px;
+  padding:2px 12px;border-radius:99px;margin-bottom:6px}
+.q .qt{font-weight:700;margin:0 0 10px}
+.q .quote{background:var(--soft);border-left:5px solid var(--main);padding:8px 12px;margin:0 0 12px;
+  font-style:italic;border-radius:0 10px 10px 0}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;font:inherit;
+  background:#fff;border:2px solid #e8d6dc;border-radius:14px;padding:11px 12px;min-height:52px;
+  cursor:pointer;color:var(--ink);transition:transform .08s,border-color .15s,background .15s}
+.opt:active{transform:scale(.98)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--dark);
+  font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt .t{flex:1;padding-top:2px}
+.opt:hover{border-color:var(--main)}
+.q.done .opt{cursor:default}
+.q.done .opt:hover{border-color:#e8d6dc}
+.opt.right{background:var(--greenbg);border-color:var(--green)}
+.opt.right .k{background:var(--green);color:#fff}
+.opt.wrong{background:var(--redbg);border-color:var(--red)}
+.opt.wrong .k{background:var(--red);color:#fff}
+.q.ok{background:#f6fdf8;border-color:var(--green)}
+.q.bad{background:#fffafa;border-color:#e9a3a3}
+.fb{display:none;margin-top:12px;padding:10px 12px;border-radius:12px;font-size:17px}
+.q.ok .fb{display:block;background:var(--greenbg)}
+.q.bad .fb{display:block;background:var(--redbg)}
+.fb b{display:block;font-size:19px}
+.q.ok .fb b{color:var(--green)}
+.q.bad .fb b{color:var(--red)}
+.fb .ans{margin-top:2px}
+.fb .why{margin-top:4px;color:#444}
+
+/* hiệu ứng sao khi đúng */
+.burst{position:absolute;right:18px;top:12px;width:0;height:0;pointer-events:none}
+.burst span{position:absolute;font-size:20px;opacity:0;animation:pop .9s ease-out forwards}
+@keyframes pop{0%{opacity:1;transform:translate(0,0) scale(.5)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+
+/* ===== Nộp bài ===== */
+.btn{display:block;width:100%;font:inherit;font-weight:800;font-size:20px;color:#fff;
+  background:linear-gradient(180deg,#ff7a97,var(--main));border:0;border-radius:16px;
+  padding:15px;margin:18px 0 8px;cursor:pointer;box-shadow:0 4px 0 var(--dark)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--dark)}
+.btn.alt{background:#fff;color:var(--dark);border:2px solid var(--main);box-shadow:none}
+.btn[disabled]{opacity:.6}
+.result{display:none;text-align:center}
+.result .big{font-size:46px;font-weight:900;color:var(--dark);line-height:1.1}
+.result .msg{font-size:19px;margin:6px 0}
+.result .sent{font-size:16px;margin:8px 0 0;padding:8px;border-radius:10px}
+.sent.okk{background:var(--greenbg);color:#1f6f3f}
+.sent.no{background:var(--redbg);color:#9a2d2d}
+.sent.wait{background:#fff6dc;color:#7a5a00}
+.note{font-size:15px;color:#6b5b62;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+<svg viewBox="0 0 820 420" role="img" aria-label="Tranh vẽ cửa hàng hoa với những bông hồng, một chiếc ô tô đỗ trước cửa, bướm bay và cánh hoa rơi dưới ánh nắng buổi sáng">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fbdea"/>
+      <stop offset=".6" stop-color="#cdeefb"/>
+      <stop offset="1" stop-color="#ffe3d0"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#fff3a8" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff3a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="820" height="420" fill="url(#sky)"/>
+  <!-- mặt trời -->
+  <circle cx="700" cy="105" r="95" fill="url(#halo)"/>
+  <g class="twinkle" stroke="#ffd54a" stroke-width="5" stroke-linecap="round">
+    <line x1="700" y1="30" x2="700" y2="48"/><line x1="700" y1="162" x2="700" y2="180"/>
+    <line x1="625" y1="105" x2="643" y2="105"/><line x1="757" y1="105" x2="775" y2="105"/>
+    <line x1="647" y1="52" x2="659" y2="64"/><line x1="741" y1="146" x2="753" y2="158"/>
+    <line x1="753" y1="52" x2="741" y2="64"/><line x1="659" y1="146" x2="647" y2="158"/>
+  </g>
+  <circle cx="700" cy="105" r="38" fill="#ffd54a"/>
+  <!-- mây -->
+  <g class="cloud" fill="#fff" opacity=".92">
+    <ellipse cx="120" cy="150" rx="46" ry="20"/><ellipse cx="155" cy="138" rx="34" ry="20"/><ellipse cx="90" cy="140" rx="28" ry="16"/>
+  </g>
+  <g class="cloud c2" fill="#fff" opacity=".88">
+    <ellipse cx="450" cy="120" rx="40" ry="17"/><ellipse cx="478" cy="110" rx="28" ry="16"/><ellipse cx="425" cy="112" rx="22" ry="13"/>
+  </g>
+  <!-- đồi -->
+  <path d="M0 300 Q150 225 310 290 T610 275 T820 265 V420 H0Z" fill="#9bd98a"/>
+  <path d="M0 338 Q200 292 400 334 T820 318 V420 H0Z" fill="#62bb5c"/>
+  <!-- vỉa hè và đường -->
+  <rect x="0" y="352" width="820" height="14" fill="#eadfca"/>
+  <rect x="0" y="366" width="820" height="54" fill="#6b7280"/>
+  <line x1="0" y1="396" x2="820" y2="396" stroke="#fff" stroke-width="4" stroke-dasharray="26 20"/>
+  <!-- cửa hàng hoa -->
+  <path d="M55 218 L185 160 L315 218 Z" fill="#e0576f" stroke="#8a2f45" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="75" y="218" width="220" height="134" fill="#fff1d6" stroke="#8a5a3c" stroke-width="3"/>
+  <g stroke="#8a2f45" stroke-width="2">
+    <rect x="75" y="232" width="44" height="30" fill="#ff7f9c"/><rect x="119" y="232" width="44" height="30" fill="#fff"/>
+    <rect x="163" y="232" width="44" height="30" fill="#ff7f9c"/><rect x="207" y="232" width="44" height="30" fill="#fff"/>
+    <rect x="251" y="232" width="44" height="30" fill="#ff7f9c"/>
+  </g>
+  <rect x="160" y="280" width="50" height="72" rx="4" fill="#a86b3c" stroke="#6b4423" stroke-width="3"/>
+  <circle cx="200" cy="318" r="3.5" fill="#ffd54a"/>
+  <rect x="90" y="276" width="55" height="48" rx="4" fill="#cdeefb" stroke="#6b4423" stroke-width="3"/>
+  <rect x="225" y="276" width="55" height="48" rx="4" fill="#cdeefb" stroke="#6b4423" stroke-width="3"/>
+  <circle cx="108" cy="316" r="7" fill="#ff5d7d"/><circle cx="122" cy="318" r="6" fill="#ff9db3"/><circle cx="136" cy="316" r="7" fill="#e0314f"/>
+  <circle cx="243" cy="316" r="7" fill="#ff9db3"/><circle cx="257" cy="318" r="6" fill="#ff5d7d"/><circle cx="271" cy="316" r="7" fill="#ffb3c6"/>
+  <!-- biển hoa -->
+  <circle cx="185" cy="197" r="19" fill="#fff" stroke="#8a2f45" stroke-width="3"/>
+  <g fill="#ff5d7d"><circle cx="185" cy="188" r="6"/><circle cx="194" cy="197" r="6"/><circle cx="185" cy="206" r="6"/><circle cx="176" cy="197" r="6"/></g>
+  <circle cx="185" cy="197" r="5" fill="#ffd54a"/>
+  <!-- bụi hồng trước cửa hàng -->
+  <g class="sway">
+    <path d="M335 352 Q333 320 338 292" stroke="#2f8f4e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="327" cy="318" rx="10" ry="5" fill="#3aa65f" transform="rotate(-25 327 318)"/>
+    <circle cx="338" cy="287" r="15" fill="#e0314f"/><circle cx="338" cy="287" r="8" fill="#ff5d7d"/><circle cx="338" cy="287" r="3" fill="#b01a38"/>
+  </g>
+  <g class="sway s2">
+    <path d="M365 352 Q368 312 362 278" stroke="#2f8f4e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="376" cy="318" rx="10" ry="5" fill="#3aa65f" transform="rotate(25 376 318)"/>
+    <circle cx="361" cy="272" r="16" fill="#ff7f9c"/><circle cx="361" cy="272" r="9" fill="#ffb3c6"/><circle cx="361" cy="272" r="3" fill="#e0576f"/>
+  </g>
+  <g class="sway s3">
+    <path d="M394 352 Q392 326 397 304" stroke="#2f8f4e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="397" cy="298" r="14" fill="#e0314f"/><circle cx="397" cy="298" r="7" fill="#ff5d7d"/><circle cx="397" cy="298" r="3" fill="#b01a38"/>
+  </g>
+  <!-- ô tô -->
+  <g stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round">
+    <path d="M470 362 V334 Q470 322 484 320 L520 316 L545 290 Q552 284 562 284 H610 Q622 284 630 294 L650 318 L672 322 Q684 324 684 336 V362 Z" fill="#3b82f6"/>
+    <path d="M530 316 L550 294 H580 V316 Z" fill="#dff1ff"/>
+    <path d="M588 316 V294 H610 Q616 294 620 300 L634 316 Z" fill="#dff1ff"/>
+  </g>
+  <rect x="676" y="332" width="10" height="10" rx="3" fill="#ffd54a"/>
+  <g><circle cx="515" cy="364" r="19" fill="#1f2937"/><circle cx="515" cy="364" r="8" fill="#cbd5e1"/>
+     <circle cx="640" cy="364" r="19" fill="#1f2937"/><circle cx="640" cy="364" r="8" fill="#cbd5e1"/></g>
+  <!-- bướm -->
+  <g class="fly">
+    <ellipse cx="445" cy="226" rx="13" ry="9" fill="#ffb347" transform="rotate(-25 445 226)"/>
+    <ellipse cx="462" cy="226" rx="13" ry="9" fill="#ff8fab" transform="rotate(25 462 226)"/>
+    <rect x="451" y="218" width="4" height="16" rx="2" fill="#5a3a2a"/>
+  </g>
+  <!-- cánh hoa rơi -->
+  <ellipse class="petal" cx="330" cy="225" rx="6" ry="3.5" fill="#ff8fab"/>
+  <ellipse class="petal p2" cx="372" cy="215" rx="6" ry="3.5" fill="#ffb3c6"/>
+  <ellipse class="petal p3" cx="300" cy="240" rx="6" ry="3.5" fill="#ff5d7d"/>
+</svg>
+<div class="hero-title"><span class="wk">Tiếng Việt – Lớp 3 – Tuần 12</span><h1>Hoa tặng mẹ</h1></div>
+</div>
+
+<!-- ================= THANH TIẾN ĐỘ ================= -->
+<div class="topbar"><div class="row">
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <div class="ptext" id="ptext">0/10</div>
+  <button class="snd" id="snd" type="button" aria-label="Bật hoặc tắt âm thanh" title="Bật/tắt âm thanh">🔊</button>
+</div></div>
+
+<!-- ================= THÔNG TIN HỌC SINH ================= -->
+<div class="card info" id="info">
+  <label for="lop">Lớp</label>
+  <input id="lop" type="text" placeholder="Ví dụ: 3A" autocomplete="off">
+  <label for="hoten" id="lbName">Họ và tên</label>
+  <div id="nameBox"><input id="hoten" type="text" placeholder="Gõ họ và tên của con" autocomplete="off"></div>
+  <div class="err" id="errInfo">Con hãy điền đủ Lớp và Họ tên trước khi nộp bài nhé.</div>
+</div>
+
+<!-- ================= I. ĐỌC HIỂU ================= -->
+<div class="sec">
+  <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+    <circle cx="27" cy="27" r="27" fill="#ffe0e8"/>
+    <path d="M27 17 Q19 13 11 15 V38 Q19 36 27 40 Z" fill="#fff" stroke="#b03060" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M27 17 Q35 13 43 15 V38 Q35 36 27 40 Z" fill="#fff8f0" stroke="#b03060" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M15 21 H23 M15 26 H23 M31 21 H39 M31 26 H39" stroke="#e0576f" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <h2>I. Đọc hiểu</h2>
+</div>
+
+<div class="passage" id="passage">
+  <h3>HOA TẶNG MẸ</h3>
+  <p>Một người đàn ông dừng xe trước cửa hàng hoa để mua hoa gửi tặng mẹ qua dịch vụ bưu điện. Mẹ anh sống cách chỗ anh khoảng hơn trăm ki-lô-mét. Vừa bước ra khỏi ô tô, anh thấy một bé gái đang lặng lẽ khóc bên vỉa hè. Anh đến gần hỏi cô bé vì sao cô khóc. Cô bé nức nở:</p>
+  <p class="dlg">– Cháu muốn mua tặng mẹ cháu một bông hồng. Nhưng cháu chỉ có 75 xu mà giá một bông hồng những 2 đô la.</p>
+  <p>Người đàn ông mỉm cười nói:</p>
+  <p class="dlg">– Đừng khóc nữa! Chú sẽ mua cho cháu một bông.</p>
+  <p>Người đàn ông chọn mua một bông hồng cho cô bé và đặt một bó bông gửi tặng mẹ qua dịch vụ. Xong, anh hỏi cô bé có cần đi nhờ xe về nhà không. Cô bé cảm ơn, rồi chỉ đường cho anh lái xe đến một nghĩa trang, nơi có một ngôi mộ mới đắp. Cô bé chỉ ngôi mộ và nói:</p>
+  <p class="dlg">– Đây là nhà của mẹ cháu.</p>
+  <p>Nói xong, cô bé nhẹ nhàng đặt bông hồng lên mộ mẹ.</p>
+  <p>Ngay sau đó, người đàn ông quay lại cửa hàng hoa. Anh hủy bỏ dịch vụ gửi hoa và mua một bó hồng thật đẹp. Anh lái xe một mạch về nhà mẹ để trao tận tay bà bó hoa.</p>
+  <p class="src">(Theo Truyện đọc 4, NXB Giáo dục, 2006)</p>
+</div>
+
+<div id="qs1"></div>
+
+<!-- ================= II. LUYỆN TỪ VÀ CÂU ================= -->
+<div class="sec">
+  <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true">
+    <circle cx="27" cy="27" r="27" fill="#e3f4e8"/>
+    <rect x="12" y="30" width="30" height="7" rx="2" fill="#ffd54a" stroke="#8a6a00" stroke-width="2" transform="rotate(-35 27 33)"/>
+    <path d="M35 14 L40 19 L22 37 L15 39 L17 32 Z" fill="#ff9db3" stroke="#b03060" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M15 39 L17 32 L22 37 Z" fill="#fff" stroke="#b03060" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M13 44 H41" stroke="#2e9e5b" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <h2>II. Luyện từ và câu</h2>
+</div>
+<div id="qs2"></div>
+
+<!-- ================= NỘP BÀI ================= -->
+<button class="btn" id="submit" type="button">Nộp bài</button>
+<div class="note" id="subnote">Câu nào con chưa làm sẽ tính là chưa đạt.</div>
+
+<div class="card result" id="result" aria-live="polite">
+  <div class="big" id="rScore"></div>
+  <div class="msg" id="rMsg"></div>
+  <div class="sent wait" id="rSent"></div>
+  <button class="btn alt" id="retry" type="button" style="display:none">Gửi lại điểm</button>
+  <button class="btn alt" id="again" type="button">Làm lại từ đầu</button>
+</div>
+
+</div>
+
+<!-- ===== Dữ liệu và hàm chấm (không dùng DOM) ===== -->
+<script id="core">
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbxcmRHrOmXUrow5v79Xe0Eagd_rfxD8nxGqnTwjnieRWuLZBpgVORHnRJ3ec_4WQ7nI/exec';
+var BAI = 'Tuần 12 - Hoa tặng mẹ';
+var QS = [
+ {n:1, sec:1, text:'Người đàn ông dừng xe trước cửa hàng hoa để làm gì?',
+  opts:['Mua hoa về nhà tặng mẹ.','Mua hoa gửi tặng mẹ mình qua dịch vụ bưu điện.','Hỏi han cô bé đang khóc bên vỉa hè.','Để mua một chiếc bánh mì.'],
+  ans:1, why:'Đầu bài: anh dừng xe để mua hoa gửi tặng mẹ qua dịch vụ bưu điện.'},
+ {n:2, sec:1, text:'Vì sao cô bé lặng lẽ khóc bên vỉa hè?',
+  opts:['Vì cô bé bị lạc mẹ.','Vì mẹ cô bé không mua cho cô bé một bông hồng.','Vì cô bé không đủ tiền mua một bông hồng tặng mẹ.','Vì cô bé không đủ tiền mua một cái bánh kem tặng mẹ.'],
+  ans:2, why:'Cô bé chỉ có 75 xu mà một bông hồng giá những 2 đô la.'},
+ {n:3, sec:1, text:'Người đàn ông đã làm gì để giúp cô bé?',
+  opts:['Mua cho cô một bông hồng để tặng mẹ.','Cho cô bé đi nhờ xe về nhà.','Lái xe một mạch về nhà để trao tận tay mẹ bó hoa.','Cả hai đáp án A, B đều đúng.'],
+  ans:3, why:'Anh mua cho cô bé một bông hồng (A) và chở cô bé đến nơi cô chỉ đường (B), nên cả A và B đều đúng.'},
+ {n:4, sec:1, text:'Việc làm nào của cô bé khiến người đàn ông quyết định không gửi hoa qua dịch vụ bưu điện mà lái xe về nhà, trao tận tay mẹ bó hoa?',
+  opts:['Ngồi khóc vì không đủ tiền mua hoa cho mẹ.','Đi một quãng đường dài đến gặp mẹ để tặng hoa.','Đặt một bông hoa lên ngôi mộ để tặng cho người mẹ đã mất.','Chạy đến tặng hoa và ôm chầm lấy mẹ.'],
+  ans:2, why:'Thấy cô bé đặt bông hồng lên mộ mẹ, anh nhận ra mình còn mẹ để tặng hoa tận tay.'},
+ {n:5, sec:1, text:'Câu chuyện “Hoa tặng mẹ” muốn nhắn nhủ chúng ta điều gì?',
+  opts:['Hãy yêu thương, quan tâm và dành thời gian bên mẹ khi còn có thể.','Chỉ cần mua quà đắt tiền là thể hiện được lòng hiếu thảo.','Chỉ nên tặng hoa cho mẹ vào những ngày lễ.','Gửi hoa có thể thay thế mọi sự quan tâm dành cho mẹ.'],
+  ans:0, why:'Người đàn ông bỏ việc gửi hoa để về trao hoa tận tay mẹ, nhắc ta yêu thương mẹ khi còn có thể.'},
+ {n:6, sec:2, text:'Nhóm nào dưới đây chỉ gồm các từ ngữ chỉ sự vật?',
+  opts:['Người đàn ông, mua, bông hồng.','Cô bé, cửa hàng, bó hoa.','Bông hồng, đẹp, người mẹ.','Lái xe, cửa hàng, cô bé.'],
+  ans:1, why:'“Mua”, “lái xe” chỉ hoạt động; “đẹp” chỉ đặc điểm. Chỉ nhóm B gồm toàn từ chỉ sự vật.'},
+ {n:7, sec:2, text:'Dấu hai chấm trong đoạn dưới đây có tác dụng gì?',
+  quote:['Cô bé chỉ ngôi mộ và nói:','– Đây là nhà của mẹ cháu.'],
+  opts:['Báo hiệu phần liệt kê.','Báo hiệu lời nói trực tiếp của cô bé.','Đánh dấu kết thúc câu.','Ngăn cách các từ chỉ sự vật.'],
+  ans:1, why:'Dấu hai chấm đứng trước lời nói của cô bé (có gạch đầu dòng).'},
+ {n:8, sec:2, text:'Câu “Đừng khóc nữa!” là câu khiến vì câu này dùng để làm gì?',
+  opts:['Kể lại việc cô bé đang khóc.','Bày tỏ sự ngạc nhiên của người đàn ông.','Hỏi cô bé vì sao lại khóc.','Khuyên cô bé ngừng khóc.'],
+  ans:3, why:'Câu khiến dùng để yêu cầu, đề nghị, khuyên bảo. Ở đây là lời khuyên cô bé ngừng khóc.'},
+ {n:9, sec:2, text:'Câu nào sử dụng đúng dấu hai chấm để báo hiệu phần liệt kê?',
+  opts:['Người đàn ông: mua hoa tặng mẹ.','Cửa hàng có nhiều loại hoa: hoa hồng, hoa cúc, hoa lan.','Cô bé đặt: bông hồng lên mộ mẹ.','Bó hoa hồng: rất đẹp.'],
+  ans:1, why:'Sau dấu hai chấm là các loại hoa được kể ra lần lượt: hoa hồng, hoa cúc, hoa lan.'},
+ {n:10, sec:2, text:'Câu “Anh lái xe một mạch về nhà mẹ để trao tận tay bà bó hoa.” thuộc kiểu câu nào?',
+  opts:['Câu kể.','Câu hỏi.','Câu cảm.','Câu khiến.'],
+  ans:0, why:'Câu dùng để kể lại việc làm của người đàn ông, nên là câu kể.'}
+];
+function labelOf(q){ return 'Câu ' + q.n; }
+// picks: mảng 10 phần tử, mỗi phần tử là chỉ số phương án đã chọn lần đầu, hoặc null nếu bỏ trống
+function calcResult(picks){
+  var diem = 0, sai = [];
+  for (var i = 0; i < QS.length; i++){
+    if (picks[i] === QS[i].ans) diem++; else sai.push(labelOf(QS[i]));
+  }
+  return {diem: diem, tongdiem: QS.length, causai: sai.join(', ')};
+}
+function buildPayload(info, picks){
+  var r = calcResult(picks);
+  return {bai: BAI, hoten: info.hoten, lop: info.lop, loplink: info.loplink,
+          diem: r.diem, tongdiem: r.tongdiem, causai: r.causai};
+}
+</script>
+
+<script id="ui">
+(function(){
+  var LET = ['A','B','C','D'];
+  var LOP_LINK = new URLSearchParams(location.search).get('lop') || '';
+  var picks = QS.map(function(){ return undefined; }); // undefined: chưa làm
+  var soundOn = true, actx = null, submitted = false;
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- Âm thanh (Web Audio) ---------- */
+  function ctx(){
+    try{
+      if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(AC) actx = new AC(); }
+      if(actx && actx.state === 'suspended') actx.resume();
+    }catch(e){}
+    return actx;
+  }
+  function tone(freq, start, dur, type, vol){
+    var c = ctx(); if(!c) return;
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = freq;
+    var t0 = c.currentTime + start;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function playOk(){ if(!soundOn) return; tone(880,0,.18,'sine',.25); tone(1320,.14,.28,'sine',.25); }
+  function playBad(){ if(!soundOn) return; tone(220,0,.22,'triangle',.18); tone(165,.16,.3,'triangle',.18); }
+  $('snd').addEventListener('click', function(){
+    soundOn = !soundOn; this.textContent = soundOn ? '🔊' : '🔇';
+    if(soundOn) playOk();
+  });
+
+  /* ---------- Dựng câu hỏi ---------- */
+  var PRAISE = ['Giỏi quá!','Chính xác!','Tuyệt vời!','Con làm tốt lắm!','Hay lắm!','Đúng rồi, siêu quá!'];
+  var CHEER  = ['Không sao, con xem lại nhé.','Tiếc quá, lần sau sẽ đúng!','Cố lên nào!','Con đọc kĩ đáp án nhé.'];
+
+  function buildQ(q, idx){
+    var d = document.createElement('div');
+    d.className = 'q'; d.id = 'q' + idx;
+    var h = '<span class="lab">' + labelOf(q) + '</span>';
+    h += '<p class="qt"></p>';
+    if(q.quote) h += '<div class="quote"><div></div><div></div></div>';
+    h += '<div class="opts" role="group"></div>';
+    h += '<div class="fb" aria-live="polite"><b></b><div class="ans"></div><div class="why"></div></div>';
+    h += '<div class="burst" aria-hidden="true"></div>';
+    d.innerHTML = h;
+    d.querySelector('.qt').textContent = q.text;
+    if(q.quote){ var qd = d.querySelectorAll('.quote div'); qd[0].textContent = q.quote[0]; qd[1].textContent = q.quote[1]; }
+    var box = d.querySelector('.opts');
+    q.opts.forEach(function(o, k){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.setAttribute('data-k', k);
+      b.innerHTML = '<span class="k">' + LET[k] + '</span><span class="t"></span>';
+      b.querySelector('.t').textContent = o;
+      b.addEventListener('click', function(){ choose(idx, k); });
+      box.appendChild(b);
+    });
+    return d;
+  }
+  QS.forEach(function(q, i){ $(q.sec === 1 ? 'qs1' : 'qs2').appendChild(buildQ(q, i)); });
+
+  function burst(card){
+    var bx = card.querySelector('.burst'); bx.innerHTML = '';
+    var em = ['⭐','🌸','✨','🌹','⭐'];
+    for(var i = 0; i < 5; i++){
+      var s = document.createElement('span'); s.textContent = em[i];
+      s.style.setProperty('--dx', (-90 + i * 40 + (i % 2 ? 10 : -10)) + 'px');
+      s.style.setProperty('--dy', (-30 - (i % 3) * 18) + 'px');
+      s.style.animationDelay = (i * 0.05) + 's';
+      bx.appendChild(s);
+    }
+    setTimeout(function(){ bx.innerHTML = ''; }, 1400);
+  }
+
+  function reveal(idx, chosen, quiet){
+    var q = QS[idx], card = $('q' + idx);
+    var ok = (chosen === q.ans);
+    card.classList.add('done', ok ? 'ok' : 'bad');
+    var bs = card.querySelectorAll('.opt');
+    bs.forEach(function(b){
+      b.disabled = true;
+      var k = +b.getAttribute('data-k');
+      if(k === q.ans) b.classList.add('right');
+      else if(k === chosen) b.classList.add('wrong');
+    });
+    var fb = card.querySelector('.fb');
+    var title = ok ? PRAISE[idx % PRAISE.length]
+                   : (chosen === null ? 'Con chưa làm câu này.' : CHEER[idx % CHEER.length]);
+    fb.querySelector('b').textContent = (ok ? '✅ Đúng rồi! ' : '❌ Chưa đúng. ') + title;
+    fb.querySelector('.ans').textContent = ok ? '' : 'Đáp án đúng: ' + LET[q.ans] + '. ' + q.opts[q.ans];
+    fb.querySelector('.why').textContent = q.why;
+    if(!quiet){ ok ? (playOk(), burst(card)) : playBad(); }
+  }
+
+  function progress(){
+    var n = picks.filter(function(p){ return p !== undefined; }).length;
+    $('bar').style.width = (n / QS.length * 100) + '%';
+    $('ptext').textContent = n + '/' + QS.length;
+  }
+
+  function choose(idx, k){
+    if(picks[idx] !== undefined || submitted) return;  // đã khóa
+    ctx();
+    picks[idx] = k;
+    reveal(idx, k, false);
+    progress();
+  }
+
+  /* ---------- Họ tên / Lớp ---------- */
+  var lopEl = $('lop');
+  if(LOP_LINK){ lopEl.value = LOP_LINK; lopEl.readOnly = true; }
+
+  function showTypedName(){
+    $('nameBox').innerHTML = '<input id="hoten" type="text" placeholder="Gõ họ và tên của con" autocomplete="off">';
+    $('lbName').setAttribute('for', 'hoten');
+  }
+  function getName(){
+    var sel = $('hotenSel');
+    if(sel && sel.value && sel.value !== '__other__') return sel.value.trim();
+    var t = $('hoten'); return t ? t.value.trim() : '';
+  }
+  if(LOP_LINK && window.fetch){
+    var done = false;
+    var timer = setTimeout(function(){ done = true; }, 5000);
+    fetch(GAS_URL + '?action=roster&lop=' + encodeURIComponent(LOP_LINK))
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(done) return; clearTimeout(timer);
+        if(d && d.ok && d.names && d.names.length){
+          var s = document.createElement('select'); s.id = 'hotenSel';
+          var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '— Chọn tên của con —'; s.appendChild(o0);
+          d.names.forEach(function(nm){ var o = document.createElement('option'); o.value = nm; o.textContent = nm; s.appendChild(o); });
+          var oo = document.createElement('option'); oo.value = '__other__'; oo.textContent = 'Tên con không có trong danh sách'; s.appendChild(oo);
+          s.addEventListener('change', function(){
+            if(s.value === '__other__'){ showTypedName(); $('hoten').focus(); }
+          });
+          $('nameBox').innerHTML = ''; $('nameBox').appendChild(s);
+          $('lbName').setAttribute('for', 'hotenSel');
+        }
+      })
+      .catch(function(){ clearTimeout(timer); });
+  }
+
+  /* ---------- Nộp bài ---------- */
+  var lastPayload = null;
+  function send(payload){
+    var st = $('rSent'); st.className = 'sent wait'; st.textContent = 'Đang gửi điểm cho cô…';
+    $('retry').style.display = 'none';
+    return fetch(GAS_URL, {method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
+      .then(function(){ st.className = 'sent okk'; st.textContent = '✅ Đã gửi điểm cho cô. Cảm ơn con!'; })
+      .catch(function(){ st.className = 'sent no'; st.textContent = 'Chưa gửi được điểm. Con kiểm tra mạng rồi bấm “Gửi lại điểm” nhé.';
+        $('retry').style.display = 'block'; });
+  }
+
+  $('submit').addEventListener('click', function(){
+    var info = {hoten: getName(), lop: lopEl.value.trim(), loplink: LOP_LINK};
+    if(!info.hoten || !info.lop){
+      $('errInfo').style.display = 'block';
+      $('info').scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    $('errInfo').style.display = 'none';
+    ctx();
+    // chấm luôn các câu chưa làm
+    var first = picks.map(function(p){ return p === undefined ? null : p; });
+    QS.forEach(function(q, i){ if(picks[i] === undefined){ picks[i] = null; reveal(i, null, true); } });
+    progress();
+    submitted = true;
+    this.disabled = true;
+    var res = calcResult(first);
+    $('result').style.display = 'block';
+    $('rScore').textContent = res.diem + '/' + res.tongdiem + ' câu đúng';
+    $('rMsg').textContent = res.diem === res.tongdiem ? '🎉 Tuyệt đối! Con đúng hết rồi!'
+      : (res.diem >= 8 ? '🌟 Rất giỏi! Con xem lại các câu chưa đúng nhé.'
+      : (res.diem >= 5 ? '👍 Khá lắm! Con đọc lại lời giải để nhớ nhé.' : '💪 Cố gắng thêm nhé, con đọc kĩ lời giải rồi làm lại.'));
+    if(res.diem === res.tongdiem){ playOk(); }
+    lastPayload = buildPayload(info, first);
+    send(lastPayload);
+    $('result').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+  $('retry').addEventListener('click', function(){ if(lastPayload) send(lastPayload); });
+
+  $('again').addEventListener('click', function(){
+    picks = QS.map(function(){ return undefined; });
+    submitted = false; lastPayload = null;
+    QS.forEach(function(q, i){
+      var card = $('q' + i);
+      card.className = 'q';
+      card.querySelectorAll('.opt').forEach(function(b){ b.disabled = false; b.className = 'opt'; });
+      card.querySelector('.burst').innerHTML = '';
+    });
+    $('submit').disabled = false;
+    $('result').style.display = 'none';
+    progress();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
